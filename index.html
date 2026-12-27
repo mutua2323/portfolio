@@ -71,6 +71,14 @@ body.sub header .wrap>:not(nav){display:none}
 [hidden]{display:none!important}
 main{min-height:55vh}
 nav a[aria-current]{background:var(--sun);color:#10261f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=en-US") center/cover,url("https://images.pexels.com/photos/6424584/pexels-photo-6424584.jpeg?auto=compress&cs=tinysrgb&w=1920") center/cover,var(--bg)}
+body{background:transparent}
+body.sub header{background:rgba(6,28,22,.7)}
+main section,footer{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:18px}
+main section{padding:2rem 1.5rem;margin:1.5rem 0}
+:root{--tint:#0e5c46}
+main section,footer{background:color-mix(in srgb,color-mix(in srgb,var(--tint) 20%,var(--bg)) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+body.sub header{background:color-mix(in srgb,var(--tint) 75%,transparent)}
 </style>
 </head>
 <body>
@@ -209,6 +217,19 @@ document.querySelectorAll("nav a").forEach(function(a){if(a.hash==="#"+n)a.setAt
 scrollTo(0,0);setTimeout(function(){scrollTo(0,0)},0);
 }
 addEventListener("hashchange",show);show();
+})();
+</script>
+<script>
+(function(){
+var i=new Image();i.crossOrigin="anonymous";
+i.onload=function(){try{
+var c=document.createElement("canvas");c.width=c.height=24;var x=c.getContext("2d");x.drawImage(i,0,0,24,24);
+var d=x.getImageData(0,0,24,24).data,r=0,g=0,b=0,w=0;
+for(var k=0;k<d.length;k+=4){var v=Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])+1;r+=d[k]*v;g+=d[k+1]*v;b+=d[k+2]*v;w+=v;}
+var m=Math.max(r,g,b)/w,f=Math.min(1,110/(m||1));
+document.documentElement.style.setProperty("--tint","rgb("+[r,g,b].map(function(n){return Math.round(n/w*f)}).join(",")+")");
+}catch(e){}};
+i.src="https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=en-US";
 })();
 </script>
 </body>
