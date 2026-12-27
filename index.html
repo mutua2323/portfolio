@@ -57,12 +57,26 @@ dl div{display:grid;gap:.2rem;border:0;border-left:5px solid #2dbe96;border-radi
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 header{background:linear-gradient(100deg,rgba(6,28,22,.85),rgba(6,28,22,.45)),url("https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=en-US") center/cover,url("https://images.pexels.com/photos/6424584/pexels-photo-6424584.jpeg?auto=compress&cs=tinysrgb&w=1920") center/cover,#0e5c46;color:#f3f6f4}
 .photo{display:block;width:11rem;height:11rem;object-fit:cover;border-radius:50%;border:5px solid var(--sun);margin-bottom:1.5rem}
+.stats li,dl div,main li,h2,.photo,h1,.meta{transition:transform .2s,box-shadow .2s,background-color .2s,color .2s}
+.stats li:hover{transform:translateY(-6px);background:rgba(255,255,255,.22)}
+dl div:hover{transform:translateX(8px);background:color-mix(in srgb,#2dbe96 20%,var(--bg))}
+article li:hover{transform:translateX(6px);color:#1a9c78}
+h2:hover{transform:translateX(6px)}
+.photo:hover{transform:scale(1.08) rotate(2deg);box-shadow:0 0 0 8px rgba(242,182,52,.35)}
+main article:hover{transform:translateY(-6px);box-shadow:0 18px 34px -16px rgba(0,0,0,.5);background:color-mix(in srgb,var(--a) 12%,var(--bg))}
+main p a:hover,dd a:hover,footer p:hover{color:#1a9c78}
+body.sub header{padding-bottom:1.25rem}
+body.sub header nav{margin-bottom:0}
+body.sub header .wrap>:not(nav){display:none}
+[hidden]{display:none!important}
+main{min-height:55vh}
+nav a[aria-current]{background:var(--sun);color:#10261f}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
-<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Pages"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <img class="photo" src="photo.jpg" alt="Shadrack Mutua" onerror="this.remove()">
 <h1>Shadrack<br>Mutua</h1>
 <p class="role">Software developer, IT support specialist and quantitative researcher</p>
@@ -171,6 +185,7 @@ header{background:linear-gradient(100deg,rgba(6,28,22,.85),rgba(6,28,22,.45)),ur
 <h2>Contact me</h2>
 <dl>
 <div><dt>Email</dt><dd><a href="mailto:mutuashaddih@gmail.com">mutuashaddih@gmail.com</a></dd></div>
+<div><dt>Phone</dt><dd><a href="tel:+254112798810">+254 112 798 810</a></dd></div>
 <div><dt>Location</dt><dd>Nairobi, Kenya</dd></div>
 </dl>
 </section>
@@ -181,5 +196,20 @@ header{background:linear-gradient(100deg,rgba(6,28,22,.85),rgba(6,28,22,.45)),ur
 <p style="max-width:40rem;margin-top:.75rem">I want to contribute to innovative technology projects, grow as a software engineer and data scientist, and build useful digital products that make a meaningful difference.</p>
 </div>
 </footer>
+<script>
+(function(){
+var pages={home:[],projects:["projects","more-projects"],experience:["experience"],education:["education"],skills:["skills"],contact:["contact"]};
+function show(){
+var n=location.hash.slice(1);if(!pages.hasOwnProperty(n))n="home";
+document.body.classList.toggle("sub",n!=="home");
+document.querySelectorAll("main section").forEach(function(e){e.hidden=pages[n].indexOf(e.id)<0});
+document.querySelector("main").hidden=n==="home";
+document.querySelector("footer").hidden=n!=="home";
+document.querySelectorAll("nav a").forEach(function(a){if(a.hash==="#"+n)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+scrollTo(0,0);setTimeout(function(){scrollTo(0,0)},0);
+}
+addEventListener("hashchange",show);show();
+})();
+</script>
 </body>
 </html>
