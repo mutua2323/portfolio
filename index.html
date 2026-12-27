@@ -12,12 +12,12 @@
 :root[data-theme="dark"]{--bg:#0d1b17;--ink:#e6efea;--mute:#a3b8af;--line:#2a4239;--green:#14503f;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:1.075rem/1.6 "Source Sans 3",system-ui,sans-serif}
+body{background:radial-gradient(circle,rgba(70,140,115,.22) 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(ellipse 70% 30% at 100% 45%,rgba(242,182,52,.16),transparent 70%),radial-gradient(ellipse 70% 30% at 0% 75%,rgba(45,190,150,.18),transparent 70%),var(--bg);color:var(--ink);font:1.075rem/1.6 "Source Sans 3",system-ui,sans-serif}
 .wrap{max-width:66rem;margin:auto;padding:0 1.25rem}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-header{background:var(--green);color:var(--onGreen);padding:1.25rem 0 3.5rem}
+header{background:radial-gradient(ellipse 60% 75% at 90% 10%,rgba(242,182,52,.4),transparent 70%),radial-gradient(ellipse 70% 80% at 0% 100%,rgba(45,190,150,.35),transparent 70%),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 100%,var(--green);color:var(--onGreen);padding:1.25rem 0 3.5rem;border-bottom:8px solid var(--sun)}
 nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:flex-end;margin-bottom:3.5rem}
 h1{font-size:clamp(3.2rem,12vw,8rem);font-weight:800;letter-spacing:-.035em;line-height:.92}
 .role{font-size:1.35rem;color:var(--sun);margin:1.25rem 0 .5rem;font-weight:600}
@@ -35,6 +35,27 @@ dt{font-weight:600}
 footer{margin-top:4rem;border-top:8px solid var(--sun);padding:2rem 0 3rem}
 @media(max-width:700px){section{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{background:linear-gradient(100deg,#fff 35%,#ffd774 70%,#7ff0cf);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+nav a{text-decoration:none;font-weight:600;padding:.3rem .9rem;border:1px solid rgba(255,255,255,.35);border-radius:99px}
+nav a:hover{background:var(--sun);color:#10261f}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.cta a,.go{text-decoration:none;font-weight:600;padding:.65rem 1.3rem;border-radius:99px;transition:transform .2s}
+.cta a{border:2px solid var(--sun)}
+.cta a:first-child{background:var(--sun);color:#10261f}
+.cta a:hover,.go:hover{transform:translateY(-3px)}
+.stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin-top:2.5rem}
+.stats li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:1rem 1.2rem}
+.stats b{display:block;font:800 2.3rem/1.1 "Bricolage Grotesque",sans-serif;color:var(--sun)}
+h2::after{content:"";display:block;width:3.5rem;height:6px;border-radius:9px;margin-top:.6rem;background:linear-gradient(90deg,var(--sun),#2dbe96)}
+main article,main article:first-child{--a:#2dbe96;background:color-mix(in srgb,var(--ink) 4%,var(--bg));border:1px solid var(--line);border-top:6px solid var(--a);border-radius:18px;padding:1.5rem;margin-bottom:1.25rem;box-shadow:0 10px 28px -18px rgba(0,0,0,.45);transition:transform .2s}
+main article:nth-child(2){--a:#f2b634}
+main article:nth-child(3){--a:#e86a5c}
+main article:hover{transform:translateY(-4px)}
+#education article{align-self:start}
+.go{background:var(--ink);color:var(--bg);margin-top:.5rem}
+dl div{display:grid;gap:.2rem;border:0;border-left:5px solid #2dbe96;border-radius:10px;padding:.8rem 1rem;margin-bottom:.7rem;background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{background:linear-gradient(100deg,rgba(6,28,22,.85),rgba(6,28,22,.45)),url("https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=en-US") center/cover,url("https://images.pexels.com/photos/6424584/pexels-photo-6424584.jpeg?auto=compress&cs=tinysrgb&w=1920") center/cover,#0e5c46;color:#f3f6f4}
 </style>
 </head>
 <body>
@@ -44,6 +65,8 @@ footer{margin-top:4rem;border-top:8px solid var(--sun);padding:2rem 0 3rem}
 <h1>Shadrack<br>Mutua</h1>
 <p class="role">Software developer, IT support specialist and quantitative researcher</p>
 <p>I’m a Bachelor of Applied Computer Science graduate from Chuka University. I build and publish software products, and I like using technology to solve real problems in people’s everyday lives.</p>
+<div class="cta"><a href="#projects">See my projects</a><a href="https://github.com/mutua2323" target="_blank" rel="noopener">My GitHub</a></div>
+<ul class="stats"><li><b>3</b>software projects</li><li><b>Gold</b>Genius level on WorldQuant BRAIN</li><li><b>2024</b>BSc Applied Computer Science</li></ul>
 </div>
 </header>
 <main class="wrap">
